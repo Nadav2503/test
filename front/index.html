@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תוצאות חיפוש רופאים</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body dir="rtl">
+    <h1>תוצאות חיפוש רופאים</h1>
+    <div class="filters">
+        <button id="btn-active">רק רופאים פעילים</button>
+        <button id="btn-promotion">רק רופאים משלמים</button>
+    </div>
+    <div id="doctors"></div>
+    <div id="contact-popup" class="popup hidden">
+        <div class="popup-content">
+            <h2>צור קשר</h2>
+            <form id="contact-form">
+                <label>שם מלא
+                    <input type="text" name="fullName" required />
+                </label>
+                <label>טלפון
+                    <input type="tel" name="phone" required />
+                </label>
+                <label>מייל
+                    <input type="email" name="email" required />
+                </label>
+                <div id="contact-error" class="error-text"></div>
+                <div class="popup-actions">
+                    <button type="submit">שלח</button>
+                    <button type="button" id="contact-cancel">בטל</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="getDataFromBack.js"></script>
+    <script src="doctorListStructure.js"></script>
+    <script src="filtersAndSort.js"></script>
+    <script src="PopupContact.js"></script>
+    <script>
+        loadPageData();
+    </script>
+</body>
+
+</html>
